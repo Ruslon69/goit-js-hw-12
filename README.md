@@ -1,36 +1,45 @@
-# GoIT JavaScript HW-12
+# Image Search
 
-Пошук фотографій Pixabay із пагінацією по 15 зображень, кнопкою **Load more** і
-переглядом у SimpleLightbox. Проєкт продовжує HW-11 і використовує
-[шаблон GoIT на Vite](https://github.com/goitacademy/goit-js-hw-template).
+A JavaScript coursework application for searching Pixabay photos, browsing paginated results and opening images in a lightbox. Completed as part of the GoIT Fullstack Development programme.
 
-## Локальний запуск
+[Open the live demo](https://ruslon69.github.io/goit-js-hw-12/)
 
-1. Виконай `npm ci`.
-2. У файлі `src/.env.local` задай `VITE_PIXABAY_API_KEY` зі своїм ключем
-   Pixabay. Vite читає цей ключ у режимі розробки. Файл ігнорується Git.
-3. Виконай `npm run dev` і відкрий адресу з термінала.
+## Preview
 
-`npm run build` збирає проєкт у `dist`. Для перевірки пошуку у зібраній версії
-перед збіркою задай `VITE_PIXABAY_PROXY_URL` з адресою проксі.
+![Image Search showing Pixabay results for mountains](https://github.com/user-attachments/assets/f0d76c72-dcb1-4cab-aaf3-cb2a1c264908)
 
-## GitHub Pages
+## What to try
 
-GitHub Pages публікує статичну збірку. Браузер надсилає пошуковий запит до
-проксі, а проксі додає ключ і звертається до Pixabay. Ключ зберігається тільки в
-налаштуваннях проксі.
+1. Search for a term such as `mountains`.
+2. Use **Load more** to append the next page of 15 results.
+3. Select an image to open its larger preview.
 
-1. Створи порожній публічний репозиторій `goit-js-hw-12` на GitHub і підключи
-   його як `origin` до локального репозиторію.
-2. Створи Cloudflare Worker та заміни його код вмістом
-   [deploy/pixabay-proxy.mjs](./deploy/pixabay-proxy.mjs).
-3. У налаштуваннях Worker додай секрет `PIXABAY_API_KEY` і текстову змінну
-   `PAGES_ORIGIN` зі значенням `https://ruslon69.github.io`. Опублікуй Worker.
-4. У репозиторії GitHub відкрий **Settings → Secrets and variables → Actions →
-   Variables**. Додай змінну `PIXABAY_PROXY_URL` з HTTPS-адресою Worker і шляхом
-   `/search`.
-5. У **Settings → Pages → Source** обери **GitHub Actions**. Після пушу в `main`
-   workflow збере та опублікує сайт.
+The interface includes query validation, loading and error feedback, and an empty-results state.
 
-Після успішного деплою перевір пошук на GitHub Pages і додай до LMS посилання на
-репозиторій та живу сторінку.
+## My contribution
+
+This repository contains my GoIT JavaScript homework and revisions against the assignment requirements and mentor feedback. The focus is the search flow, interface behaviour and pagination. It is an educational project.
+
+## Technologies
+
+JavaScript, HTML, CSS, Vite and SimpleLightbox. The project builds on the [GoIT Vite template](https://github.com/goitacademy/goit-js-hw-template). Photo results are supplied by [Pixabay](https://pixabay.com/).
+
+## Run locally
+
+1. Run `npm ci`.
+2. Create `src/.env.local` and set `VITE_PIXABAY_API_KEY` to your own Pixabay key. This file is ignored by Git and is used by Vite during development.
+3. Run `npm run dev` and open the address printed in the terminal.
+
+`npm run build` creates the production build in `dist`. For search in the built version, set `VITE_PIXABAY_PROXY_URL` to the proxy endpoint before building.
+
+## GitHub Pages deployment
+
+The Pages build sends search requests to a proxy. The proxy adds the Pixabay key on the server and calls Pixabay, so the deployed browser bundle does not need the key.
+
+1. Use the `goit-js-hw-12` repository as the Git remote.
+2. Create a Cloudflare Worker using [deploy/pixabay-proxy.mjs](./deploy/pixabay-proxy.mjs).
+3. In the Worker settings, add the `PIXABAY_API_KEY` secret and a `PAGES_ORIGIN` text variable set to `https://ruslon69.github.io`. Deploy the Worker.
+4. Under **Settings > Secrets and variables > Actions > Variables**, set `PIXABAY_PROXY_URL` to the HTTPS Worker endpoint including `/search`.
+5. Under **Settings > Pages > Source**, select **GitHub Actions**. The workflow builds and publishes the site after a push to `main`.
+
+After deployment, verify search on the live page.
